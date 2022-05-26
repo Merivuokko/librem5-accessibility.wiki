@@ -4,9 +4,9 @@ Before booting the Librem 5, you should read Purism's instructions on how to pre
 
 If your Librem 5 has been preinstalled with full-disk LUKS encryption, you need to reflash your phone before using it, unless you can see enough to type with the on-screen keyboard.
 This is because the touch screen is likely the only option for entering the passphrase for unlocking the encryption keys on the device.
-This passphrase is asked in the early boot.
+This passphrase is asked in the early boot when any screen reader applications can't yet run.
 
-If you need to reflash, see [[Reflashing|Reflashing]].
+If you need to reflash the phone, see [[Reflashing|Reflashing]].
 
 ## First boot
 
@@ -16,32 +16,41 @@ This interface will not be of use to you, unless you can see enough.
 
 When you boot Librem 5, phosh should be running in less than a hlf minute.
 To test this, press the volume down and up buttons repeatedly.
-You should hear a sound signal telling the volume level..
+You should hear a sound signal telling the volume level.
 
-## Connecting to the phone
+## Powering off the phone
 
-To be able to run commands on the phone, you need to connect it using SSH or similar technique. But you need to configure Librem 5 for network access before SSH can be used.
+It is not possible to power the phone off by pressing the power button while the grapphical interface is active (i.e. while the current virtual console is the one where the Wayland compositor runs).
+To power off the phone, you need to either switch to a normal text console, and press the power button, or connect to Librem 5 from another system and execute
+```
+librem5# systemctl poweroff
+```
 
-You can either use a sighted assistant to do this from the graphical interface, or use USB terminal connection.
+## Connecting to the phone from another system
+
+To be able to run commands on the phone, you need to connect to it using SSH or similar technique.
+But you need to configure Librem 5 for network access before SSH can be used.
+
+You can either use a sighted assistant to do this from the graphical interface, or use a USB terminal connection.
 
 See [[USB terminal]] for instructions on how to connect the phone via USB.
 
 ## Initial setup on Librem 5
 
-The following commands are to be run on Librem 5 through an USB serial or other remote connection.
+Once you have connected to Librem 5 from another system, you can start configuring it.
 
 To configure debconf priority, run:
 ```sh
-$ dpkg-reconfigure debconf
+librem5# dpkg-reconfigure debconf
 ```
 
-I suggest setting debconf priority to low as you'll need to fine tune many aspects of the system.
+It is advisable to set debconf priority to low as you'll need to fine tune many low-level aspects of the system.
 Also choose your desired debconf interface.
-If you haven't used debconf before, I suggest using *dialog* or *readline*.
+If you haven't used debconf before, *dialog* and *readline* might be easiest.
 
 To configure your locale settings, run:
 ```sh
-$ dpkg-reconfigure debconf tzdata locales
+librem5# dpkg-reconfigure tzdata locales
 ```
 
 ## Networking
@@ -58,16 +67,20 @@ Search from the internet for information on how to set up USB networking to be a
 
 ## Initial packages
 
+Once you have a network connection up on Librem 5, you can start installing additional packages.
+
 First upgrade your system:
 ```sh
-# apt-get update && apt-get full-upgrade
+librem5# apt-get update && apt-get full-upgrade
 ```
 
-Install SSH server and other software that you wish to have. I found the following to be very useful:
+Install SSH server and other software that you wish to have.
+These packages should include whatever tools you generally use in Linux terminal.
+Start from essentials – text editors, file system tools, etc.
+Here is an example set of packages:
 ```sh
-$ apt-get install alsa-utils aptitude btrfs-progs console-setup dracut-core elinks emacs-gtk ffmpeg info kbd openssh-{client,server} zstd
+librem5# apt-get install alsa-utils aptitude btrfs-progs console-setup dracut-core elinks emacs-gtk ffmpeg info kbd openssh-{client,server} zstd
 ```
-
 
 ## Braille display
 
